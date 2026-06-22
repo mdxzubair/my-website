@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZUBAIR UDDIN MOHAMMED | Cloud Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap');
+
+    :root {
+      --gold: #D4AF37;
+    }
+
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+
+    .heading-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .premium-gold {
+      color: #D4AF37;
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37, #B8860B);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #D4AF37, #B8860B);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover:after {
+      width: 100%;
+    }
+
+    .premium-card {
+      background: linear-gradient(145deg, #1A1A1A, #111111);
+      border: 1px solid #222222;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .premium-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px -12px rgba(212, 175, 55, 0.15);
+      border-color: #D4AF37;
+    }
+
+    .skill-card {
+      background: #1A1A1A;
+      border: 1px solid #222222;
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      border-color: #D4AF37;
+      transform: translateY(-2px);
+    }
+
+    .skill-tag {
+      background: #222222;
+      color: #CCCCCC;
+      transition: all 0.3s ease;
+    }
+    
+    .skill-tag:hover {
+      background: #2A2A2A;
+      color: #E0C87B;
+      border-color: #D4AF37;
+    }
+
+    .hero-title {
+      background: linear-gradient(90deg, #FFFFFF 0%, #CCCCCC 50%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.05;
+    }
+
+    .timeline-dot {
+      width: 14px;
+      height: 14px;
+      background: linear-gradient(135deg, #D4AF37, #B8860B);
+      box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .luxury-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+
+    .modern-shadow {
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    }
+
+    .nav-active {
+      color: #D4AF37;
+    }
+
+    .achievement-item {
+      transition: all 0.3s ease;
+    }
+
+    .stat-number {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[#0A0A0A] text-[#F2F2F2] min-h-screen overflow-x-hidden">
+  
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/95 backdrop-blur-lg border-b border-[#222222]">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="text-xl font-bold tracking-[1.5px]" style="color: #D4AF37;">
+        ZUBAIR UDDIN MOHAMMED
+      </div>
+      
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-x-9 text-sm">
+        <a href="#about" class="nav-link text-[#CCCCCC] hover:text-white font-medium text-xs tracking-[1.5px]">ABOUT</a>
+        <a href="#projects" class="nav-link text-[#CCCCCC] hover:text-white font-medium text-xs tracking-[1.5px]">PROJECTS</a>
+        <a href="#experience" class="nav-link text-[#CCCCCC] hover:text-white font-medium text-xs tracking-[1.5px]">EXPERIENCE</a>
+        <a href="#skills" class="nav-link text-[#CCCCCC] hover:text-white font-medium text-xs tracking-[1.5px]">SKILLS</a>
+        <a href="#education" class="nav-link text-[#CCCCCC] hover:text-white font-medium text-xs tracking-[1.5px]">EDUCATION</a>
+        <a href="#contact" class="nav-link text-[#CCCCCC] hover:text-white font-medium text-xs tracking-[1.5px]">CONTACT</a>
+      </nav>
+
+      <div class="md:hidden">
+        <button id="mobile-menu-btn" class="text-[#D4AF37] p-2">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#111111] border-t border-[#222222]">
+      <div class="px-6 py-4 flex flex-col gap-y-4 text-sm">
+        <a href="#about" class="mobile-link text-[#CCCCCC] hover:text-white py-1">ABOUT</a>
+        <a href="#projects" class="mobile-link text-[#CCCCCC] hover:text-white py-1">PROJECTS</a>
+        <a href="#experience" class="mobile-link text-[#CCCCCC] hover:text-white py-1">EXPERIENCE</a>
+        <a href="#skills" class="mobile-link text-[#CCCCCC] hover:text-white py-1">SKILLS</a>
+        <a href="#education" class="mobile-link text-[#CCCCCC] hover:text-white py-1">EDUCATION</a>
+        <a href="#contact" class="mobile-link text-[#CCCCCC] hover:text-white py-1">CONTACT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="pt-28 pb-20 px-6 border-b border-[#222222] relative">
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="mb-8">
+        <h1 class="text-6xl md:text-7xl font-bold tracking-tighter hero-title">
+          Cloud Engineer
+        </h1>
+        <p class="mt-4 text-xl md:text-2xl text-[#AAAAAA] font-light">
+          AWS &amp; Azure Specialist | Terraform | Docker | Kubernetes | DevOps
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-[#888888] mb-12">
+        <div class="flex items-center gap-x-2">
+          <i class="fa-solid fa-map-marker-alt"></i>
+          <span>Jiddah, Makkah, Saudi Arabia</span>
+        </div>
+        <div class="flex items-center gap-x-2">
+          <i class="fa-solid fa-phone"></i>
+          <span>+966 57 922 3409</span>
+        </div>
+        <div>
+          <a href="mailto:mdxzubair1926@gmail.com" class="hover:text-[#D4AF37] transition-colors">
+            mdxzubair1926@gmail.com
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="w-28 h-px bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-4xl mx-auto px-6 py-20">
+    <div class="fade-in">
+      <h2 class="section-title text-center mb-12 tracking-tight" style="color: #D4AF37;">Professional Overview</h2>
+      
+      <div class="premium-card rounded-3xl p-10 md:p-12 modern-shadow">
+        <p class="text-[#CCCCCC] text-lg leading-relaxed mb-10">
+          Cloud Engineer with 2.5 years of experience designing, deploying, and managing secure and scalable infrastructure across AWS and Microsoft Azure environments. Specialized in transforming complex infrastructure challenges into streamlined, cost-effective solutions.
+        </p>
+        
+        <div class="grid md:grid-cols-2 gap-10">
+          <!-- Core Competencies -->
+          <div>
+            <h3 class="font-semibold mb-4 tracking-wide text-sm" style="color: #D4AF37;">CORE COMPETENCIES</h3>
+            <ul class="space-y-3 text-[#CCCCCC]">
+              <li class="flex items-start gap-x-3"><span class="premium-gold mt-1">✦</span> Cloud Infrastructure Architecture</li>
+              <li class="flex items-start gap-x-3"><span class="premium-gold mt-1">✦</span> Infrastructure as Code</li>
+              <li class="flex items-start gap-x-3"><span class="premium-gold mt-1">✦</span> Linux System Administration</li>
+              <li class="flex items-start gap-x-3"><span class="premium-gold mt-1">✦</span> DevOps Pipeline Engineering</li>
+              <li class="flex items-start gap-x-3"><span class="premium-gold mt-1">✦</span> Container Orchestration</li>
+            </ul>
+          </div>
+          
+          <!-- Quick Highlights -->
+          <div>
+            <h3 class="font-semibold mb-4 tracking-wide text-sm" style="color: #D4AF37;">TECHNICAL HIGHLIGHTS</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">Terraform</span>
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">Docker</span>
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">Kubernetes</span>
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">Jenkins</span>
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">CI/CD</span>
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">AWS</span>
+              <span class="px-3 py-1.5 bg-[#222222] text-sm rounded-2xl border border-[#333333]">Azure</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="bg-[#111111] py-20 px-6 border-t border-b border-[#222222]">
+    <div class="max-w-5xl mx-auto">
+      <div class="fade-in">
+        <h2 class="section-title text-center mb-16 tracking-tight" style="color: #D4AF37;">Featured Projects</h2>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Project 1 -->
+        <div class="premium-card rounded-3xl p-9 md:p-10 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+            <h3 class="text-2xl font-semibold tracking-tight premium-gold">Healthcare Management Platform</h3>
+            <span class="text-xs px-4 py-1.5 bg-[#1F1F1F] text-[#888888] self-start rounded-full border border-[#333333]">HEALTHCARE</span>
+          </div>
+          <p class="text-[#888888] text-sm mb-6">AWS, Terraform, Kubernetes, Jenkins, Docker, CloudWatch, RDS</p>
+          
+          <ul class="grid md:grid-cols-2 gap-x-8 gap-y-3 text-[#CCCCCC]">
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Reduced infrastructure deployment time by 75%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Improved availability from 97% to 99.95%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Reduced cloud cost by 30%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Improved security compliance by 40%</li>
+          </ul>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="premium-card rounded-3xl p-9 md:p-10 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+            <h3 class="text-2xl font-semibold tracking-tight premium-gold">Learning Management System (LMS)</h3>
+            <span class="text-xs px-4 py-1.5 bg-[#1F1F1F] text-[#888888] self-start rounded-full border border-[#333333]">EDUCATION</span>
+          </div>
+          <p class="text-[#888888] text-sm mb-6">Azure, AKS, Azure DevOps, Docker, Azure Monitor</p>
+          
+          <ul class="grid md:grid-cols-2 gap-x-8 gap-y-3 text-[#CCCCCC]">
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Reduced release cycle from 2 days to 2 hours</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Improved platform performance by 35%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Reduced production incidents by 50%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Increased deployment success rate to 98%</li>
+          </ul>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="premium-card rounded-3xl p-9 md:p-10 fade-in">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
+            <h3 class="text-2xl font-semibold tracking-tight premium-gold">Real Estate Management Portal</h3>
+            <span class="text-xs px-4 py-1.5 bg-[#1F1F1F] text-[#888888] self-start rounded-full border border-[#333333]">REAL ESTATE</span>
+          </div>
+          <p class="text-[#888888] text-sm mb-6">AWS, EC2, RDS, S3, Route53, CloudFront, Jenkins</p>
+          
+          <ul class="grid md:grid-cols-2 gap-x-8 gap-y-3 text-[#CCCCCC]">
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Reduced page load time by 45%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Reduced monthly cloud costs by 25%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Improved response time by 40%</li>
+            <li class="achievement-item flex gap-x-3"><span class="text-[#D4AF37]">✓</span> Increased infrastructure reliability to 99.9%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="max-w-4xl mx-auto px-6 py-20">
+    <div class="fade-in">
+      <h2 class="section-title text-center mb-16 tracking-tight" style="color: #D4AF37;">Career Journey</h2>
+    </div>
+
+    <div class="space-y-10">
+      <!-- Job 1 -->
+      <div class="fade-in premium-card rounded-3xl p-9">
+        <div class="flex flex-col md:flex-row md:justify-between gap-y-1 mb-4">
+          <div>
+            <h3 class="text-2xl font-semibold tracking-tight premium-gold">NEXT CLOUDWAVE SOLUTIONS</h3>
+            <p class="text-lg text-[#CCCCCC]">Cloud Engineer</p>
+          </div>
+          <div class="text-right text-sm text-[#888888]">
+            <div>Sep 2024 – Present</div>
+            <div>Hyderabad</div>
+          </div>
+        </div>
+        <p class="text-[#CCCCCC] leading-relaxed">
+          Manage AWS and Azure cloud infrastructure, provision infrastructure using Terraform (IaC), deploy and manage Docker and Kubernetes workloads, build CI/CD pipelines using Jenkins and GitHub Actions, Linux administration, server hardening, patch management, troubleshooting, configure monitoring and alerting solutions, handle incidents via ServiceNow, support cloud security and IAM policies.
+        </p>
+      </div>
+
+      <!-- Job 2 -->
+      <div class="fade-in premium-card rounded-3xl p-9">
+        <div class="flex flex-col md:flex-row md:justify-between gap-y-1 mb-4">
+          <div>
+            <h3 class="text-2xl font-semibold tracking-tight premium-gold">NEXT CLOUDWAVE SOLUTIONS</h3>
+            <p class="text-lg text-[#CCCCCC]">Jr Cloud Engineer</p>
+          </div>
+          <div class="text-right text-sm text-[#888888]">
+            <div>Aug 2023 – Sep 2024</div>
+            <div>Hyderabad</div>
+          </div>
+        </div>
+        <p class="text-[#CCCCCC] leading-relaxed">
+          Assisted in managing AWS and Azure infrastructure, supported Infrastructure as Code using Terraform, worked with Docker and Kubernetes, monitored cloud resources and Linux servers, assisted with CI/CD processes, implemented IAM policies and backup procedures.
+        </p>
+      </div>
+
+      <!-- Job 3 -->
+      <div class="fade-in premium-card rounded-3xl p-9">
+        <div class="flex flex-col md:flex-row md:justify-between gap-y-1 mb-4">
+          <div>
+            <h3 class="text-2xl font-semibold tracking-tight premium-gold">NCORE TECHNOLOGY</h3>
+            <p class="text-lg text-[#CCCCCC]">Network Engineer</p>
+          </div>
+          <div class="text-right text-sm text-[#888888]">
+            <div>Aug 2022 – Jul 2023</div>
+            <div>Hyderabad</div>
+          </div>
+        </div>
+        <p class="text-[#CCCCCC] leading-relaxed">
+          LAN/WAN troubleshooting and monitoring, routing and switching fundamentals, DNS, DHCP, VLANs, IP addressing, documentation and incident support, Cisco Packet Tracer and basic network administration.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
+  <section id="skills" class="py-20 px-6 bg-[#111111]">
+    <div class="max-w-6xl mx-auto">
+      <div class="fade-in">
+        <h2 class="section-title text-center mb-14 tracking-tight" style="color: #D4AF37;">Technical Skills</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Cloud Platforms -->
+        <div class="skill-card rounded-2xl p-6 fade-in">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background-color:#D4AF37"></div>
+            <h3 class="font-bold tracking-wide">Cloud Platforms</h3>
+          </div>
+          <div class="mb-3">
+            <div class="text-xs text-[#888888] mb-1.5">AWS</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">EC2</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">VPC</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">IAM</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">S3</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">RDS</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Lambda</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">CloudFormation</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Route53</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">CloudWatch</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">EKS</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">ELB</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Auto Scaling</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">SNS</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">SQS</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Secrets Manager</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-[#888888] mb-1.5">Microsoft Azure</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">VMs</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">VNets</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">NSG</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Azure AD</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">App Services</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Storage Accounts</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Azure Monitor</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Key Vault</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Azure Kubernetes Service</span>
+              <span class="skill-tag px-2.5 py-1 rounded-lg text-xs border border-[#333333]">Load Balancer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Infrastructure & System Administration -->
+        <div class="skill-card rounded-2xl p-6 fade-in">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background-color:#D4AF37"></div>
+            <h3 class="font-bold tracking-wide">Infrastructure &amp; System Administration</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Windows Server Administration</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Linux Administration</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Active Directory</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">VMware</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Hyper-V</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">System Administration</span>
+          </div>
+        </div>
+
+        <!-- Networking -->
+        <div class="skill-card rounded-2xl p-6 fade-in">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background-color:#D4AF37"></div>
+            <h3 class="font-bold tracking-wide">Networking</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">Routing &amp; Switching</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">TCP/IP</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">OSPF</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">VLANs</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">Inter-VLAN Routing</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">DNS</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">DHCP</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">NAT</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">VPN</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">ACLs</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">STP</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">EtherChannel</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">LAN/WAN Technologies</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">Wireless Networking</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">Cisco IOS</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">Network Monitoring</span>
+            <span class="skill-tag px-3 py-1 rounded-xl text-sm border border-[#333333]">Troubleshooting</span>
+          </div>
+        </div>
+
+        <!-- DevOps & Automation -->
+        <div class="skill-card rounded-2xl p-6 fade-in">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background-color:#D4AF37"></div>
+            <h3 class="font-bold tracking-wide">DevOps &amp; Automation</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Terraform</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Docker</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Kubernetes</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Jenkins</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">GitHub Actions</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Ansible</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">CI/CD Pipeline Automation</span>
+          </div>
+        </div>
+
+        <!-- Tools & Technologies -->
+        <div class="skill-card rounded-2xl p-6 fade-in">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background-color:#D4AF37"></div>
+            <h3 class="font-bold tracking-wide">Tools &amp; Technologies</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Cisco Packet Tracer</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">PuTTY</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">SQL</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">MySQL</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Python</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">HTML</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">CSS</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- ERP Knowledge -->
+        <div class="skill-card rounded-2xl p-6 fade-in">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-2.5 h-2.5 rounded-full" style="background-color:#D4AF37"></div>
+            <h3 class="font-bold tracking-wide">ERP Knowledge</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">SAP ABAP on S/4HANA</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Open SQL</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Reports</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Data Dictionary</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Smart Forms</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Debugging</span>
+            <span class="skill-tag px-4 py-1.5 rounded-xl text-sm border border-[#333333]">Basic Enhancements</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="max-w-3xl mx-auto px-6 py-20">
+    <div class="fade-in">
+      <h2 class="section-title text-center mb-12 tracking-tight" style="color: #D4AF37;">Education</h2>
+      
+      <div class="premium-card rounded-3xl p-10 text-center modern-shadow">
+        <h3 class="text-2xl font-semibold premium-gold tracking-tight mb-2">Kasireddy Narayanreddy College of Engineering &amp; Research</h3>
+        <p class="text-[#CCCCCC] mb-1">Bachelor's Degree in Computer Science</p>
+        <p class="text-[#888888]">May 2019 – June 2023</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-[#111111] py-20 px-6 border-t border-[#222222]">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="fade-in">
+        <h2 class="section-title mb-10 tracking-tight" style="color: #D4AF37;">Let's Connect</h2>
+        
+        <div class="space-y-6">
+          <a href="mailto:mdxzubair1926@gmail.com" 
+             class="inline-block text-3xl md:text-4xl font-medium premium-gold hover:opacity-90 transition-all tracking-tight">
+            mdxzubair1926@gmail.com
+          </a>
+          
+          <div class="flex justify-center items-center gap-x-9 pt-4">
+            <a href="https://linkedin.com/in/mdxzubair08" target="_blank" 
+               class="text-[#D4AF37] hover:text-[#E0C87B] transition-colors font-medium flex items-center gap-x-2">
+              <i class="fa-brands fa-linkedin text-xl"></i> 
+              <span>LinkedIn</span>
+            </a>
+            <a href="tel:+966579223409" 
+               class="text-[#D4AF37] hover:text-[#E0C87B] transition-colors font-medium flex items-center gap-x-2">
+              <i class="fa-solid fa-phone text-xl"></i> 
+              <span>+966 57 922 3409</span>
+            </a>
+          </div>
+
+          <div class="pt-8">
+            <p class="text-[#888888] text-sm">Based in Jiddah, Makkah, Saudi Arabia</p>
+            <p class="text-[#888888] text-sm mt-1">Transferable Iqama • Immediate Joining Available</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-8 text-center border-t border-[#222222]">
+    <p class="text-[#666666] text-sm">© 2025 ZUBAIR UDDIN MOHAMMED. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Tailwind script
+    function initializeTailwind() {
+      // Already using CDN + custom styles
+    }
+
+    // Mobile Menu Toggle
+    function initMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+      
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+        });
+      });
+    }
+
+    // Smooth Scrolling
+    function initSmoothScroll() {
+      const navLinks = document.querySelectorAll('a[href^="#"]');
+      
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+          
+          if (targetElement) {
+            const headerOffset = 70;
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    }
+
+    // Fade-in animations using Intersection Observer
+    function initFadeAnimations() {
+      const fadeElements = document.querySelectorAll('.fade-in');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+      });
+      
+      fadeElements.forEach(el => {
+        observer.observe(el);
+      });
+    }
+
+    // Add subtle gold glow to hero on load
+    function initHeroEffect() {
+      const hero = document.querySelector('.hero-title');
+      if (hero) {
+        setTimeout(() => {
+          hero.style.transition = 'text-shadow 1.5s ease';
+        }, 800);
+      }
+    }
+
+    // Active nav highlighting
+    function initActiveNav() {
+      const sections = ['about', 'projects', 'experience', 'skills', 'education', 'contact'];
+      const navLinks = document.querySelectorAll('nav a[href^="#"]');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(sectionId => {
+          const section = document.getElementById(sectionId);
+          if (section) {
+            const sectionTop = section.offsetTop;
+            if (scrollY >= sectionTop - 150) {
+              current = sectionId;
+            }
+          }
+        });
+        
+        navLinks.forEach(link => {
+          link.classList.remove('nav-active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('nav-active');
+          }
+        });
+      });
+    }
+
+    // Keyboard accessibility for mobile menu
+    function initAccessibility() {
+      document.addEventListener('keydown', function(e) {
+        if (e.key === "Escape") {
+          const mobileMenu = document.getElementById('mobile-menu');
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // Main initialization
+    function initPortfolio() {
+      initializeTailwind();
+      initMobileMenu();
+      initSmoothScroll();
+      initFadeAnimations();
+      initHeroEffect();
+      initActiveNav();
+      initAccessibility();
+      
+      // Trigger initial fade-ins after load
+      setTimeout(() => {
+        const initialFades = document.querySelectorAll('.fade-in');
+        initialFades.forEach((el, index) => {
+          setTimeout(() => {
+            if (!el.classList.contains('visible')) {
+              el.classList.add('visible');
+            }
+          }, index * 80);
+        });
+      }, 300);
+      
+      // Console message for developers
+      console.log('%c[Zubair Portfolio] Premium portfolio loaded successfully.', 'color:#D4AF37');
+    }
+
+    // Boot
+    window.onload = initPortfolio;
+  </script>
+</body>
+</html>
